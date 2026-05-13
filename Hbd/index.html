@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, Elya!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0f0c29;
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .poster-wrap {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  #poster {
+    position: relative;
+    width: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 48px 52px;
+    text-align: center;
+    background: linear-gradient(145deg, #0f0c29, #302b63, #24243e);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 80px rgba(100,80,200,0.15);
+  }
+
+  /* Blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .blob-1 { width: 280px; height: 280px; top: -80px; left: -80px; background: #a78bfa; opacity: 0.12; }
+  .blob-2 { width: 220px; height: 220px; bottom: -60px; right: -60px; background: #818cf8; opacity: 0.1; }
+  .blob-3 { width: 180px; height: 180px; top: 40%; left: 60%; background: #f472b6; opacity: 0.08; }
+
+  /* Ribbons */
+  .ribbon-top, .ribbon-bottom {
+    position: absolute;
+    left: 0; right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(90deg, rgba(167,139,250,0.4) 0px, rgba(167,139,250,0.4) 16px, transparent 16px, transparent 26px);
+  }
+  .ribbon-top { top: 0; }
+  .ribbon-bottom { bottom: 0; }
+
+  /* Floating emojis */
+  .floaties { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .floaty {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0.4;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg);    opacity: 0.4; }
+    100% { transform: translateY(-110%) rotate(360deg); opacity: 0; }
+  }
+
+  /* Stars */
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.8); }
+    50%       { opacity: 0.7; transform: scale(1.2); }
+  }
+
+  /* Content */
+  .poster-inner { position: relative; z-index: 2; width: 100%; }
+
+  .pre-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(167,139,250,0.85);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .big-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(36px, 9vw, 64px);
+    color: white;
+    text-shadow: 0 0 40px rgba(167,139,250,0.5), 0 4px 20px rgba(0,0,0,0.4);
+    line-height: 1.15;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .to-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 20px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .name-field {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(32px, 8vw, 58px);
+    color: #c4b5fd;
+    text-shadow: 0 0 30px rgba(196,181,253,0.4);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .divider-line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167,139,250,0.6), transparent);
+    margin: 22px auto;
+  }
+
+  .wish-field {
+    font-size: clamp(13px, 2.5vw, 15px);
+    color: rgba(255,255,255,0.78);
+    line-height: 1.85;
+    display: block;
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    white-space: pre-wrap;
+    text-align: left;
+  }
+
+  .from-row {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .from-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .from-field {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: #c4b5fd;
+  }
+</style>
+</head>
+<body>
+<div class="poster-wrap">
+  <div id="poster">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="ribbon-top"></div>
+    <div class="ribbon-bottom"></div>
+    <div class="floaties" id="floaties"></div>
+    <div id="stars"></div>
+
+    <div class="poster-inner">
+      <span class="pre-tag">🌙 A special message for you 🌙</span>
+      <span class="big-title">Happy Birthday!</span>
+
+      <span class="to-label">To the wonderful</span>
+      <span class="name-field">Elya</span>
+
+      <div class="divider-line"></div>
+
+      <span class="wish-field">Hi El, this won't be long. I just want to greet you a happy birthday. I'm so grateful to have a friend like you. It's nice having you around because I never feel pressured with you. You know me and always try to understand me, especially during the times when I don't feel like talking hahaha. I'm really happy that I got to know you. You're one of the purest souls I've ever met, and I'm grateful that you exist and were born on this day.
+
+I wish you the happiest birthday! I hope you never lose who you are, but continue to grow, improve, and become an even better version of yourself. Always choose to love yourself first, and everything else will follow.
+
+Happy happy birthday, Kuya Elyaa! 💜</span>
+
+      <div class="from-row">
+        <span class="from-label">With love from</span>
+        <span class="from-field">Jo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Floating emojis
+  const emojis = ['🌙','⭐','💫','🌟','✨','💜'];
+  const floaties = document.getElementById('floaties');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'floaty';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.cssText = `
+      left: ${Math.random() * 95}%;
+      bottom: -30px;
+      font-size: ${Math.random() * 14 + 16}px;
+      animation-duration: ${(Math.random() * 9 + 8).toFixed(1)}s;
+      animation-delay: ${(Math.random() * 10).toFixed(1)}s;
+    `;
+    floaties.appendChild(el);
+  }
+
+  // Twinkling stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 1;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      animation-duration:${(Math.random()*3+2).toFixed(1)}s;
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+</script>
+</body>
+</html>
